@@ -3,6 +3,7 @@ import json
 from google import genai
 from dotenv import load_dotenv
 from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 # Cargar variables de entorno
 load_dotenv()
@@ -17,7 +18,9 @@ def procesar_mensaje(texto_usuario):
     y devuelve un diccionario de Python (parseado desde JSON).
     """
     
-    fecha_actual = datetime.now().strftime("%Y-%m-%d")
+    # Configurar explícitamente la zona horaria a UTC-6 (Centro de México)
+    tz_mexico = timezone(timedelta(hours=-6))
+    fecha_actual = datetime.now(tz_mexico).strftime("%Y-%m-%d")
     
     system_prompt = f"""
     Eres un asistente personal de análisis de datos y bitácora. 

@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  bot-habitos:
+    build: .
+    container_name: mi-bot-habitos
+    env_file:
+      - .env
+    restart: unless-stopped
+    # Opcional: limitar recursos para que no compita con tus otros servicios
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
